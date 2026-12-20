@@ -1,175 +1,241 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075e54">
-  <title>روبیکا قلب</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e54">
+<title>روبیکا قلب</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #edf5f2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #edf5f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-    .container {
-      width: 100%;
-      max-width: 420px;
-      background: white;
-      border-radius: 22px;
-      padding: 30px 24px;
-      text-align: center;
-      box-shadow: 0 8px 30px #00000012;
-    }
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 22px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 8px 30px #00000012;
+}
 
-    .logo {
-      width: 75px;
-      height: 75px;
-      margin: 0 auto 15px;
-      background: #075e54;
-      color: white;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-    }
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 15px;
+    background: #075e54;
+    color: white;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+}
 
-    h1 {
-      color: #075e54;
-      margin-bottom: 10px;
-      font-size: 25px;
-    }
+h1 {
+    color: #075e54;
+    margin-bottom: 10px;
+    font-size: 25px;
+}
 
-    p {
-      color: #666;
-      line-height: 1.9;
-      font-size: 14px;
-    }
+p {
+    color: #666;
+    line-height: 1.9;
+    font-size: 14px;
+}
 
-    .status {
-      margin-top: 25px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #f3f5f4;
-      color: #555;
-      line-height: 2;
-      font-size: 14px;
-    }
+label {
+    display: block;
+    text-align: right;
+    margin: 22px 0 9px;
+    color: #444;
+    font-size: 14px;
+}
 
-    .button {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 20px;
-      background: #075e54;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 17px;
+    text-align: center;
+    direction: ltr;
+    outline: none;
+}
 
-    .button:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
+input:focus {
+    border-color: #075e54;
+}
 
-    .success {
-      background: #e4f6e9;
-      color: #16743a;
-    }
+.button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    background: #075e54;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-    .error {
-      background: #fde9e9;
-      color: #b3261e;
-    }
+.button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
 
-    footer {
-      margin-top: 25px;
-      color: #999;
-      font-size: 11px;
-    }
-  </style>
+.status {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #f3f5f4;
+    color: #555;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.success {
+    background: #e4f6e9;
+    color: #16743a;
+}
+
+.error {
+    background: #fde9e9;
+    color: #b3261e;
+}
+
+footer {
+    margin-top: 25px;
+    color: #999;
+    font-size: 11px;
+    line-height: 2;
+}
+</style>
 </head>
 
 <body>
 
-  <main class="container">
+<main class="container">
 
     <div class="logo">♥</div>
 
     <h1>روبیکا قلب</h1>
 
     <p>
-      سامانه آزمایشی بررسی اتصال سایت به سرور
+        شماره موبایل خود را وارد کنید.
     </p>
 
+    <form id="phoneForm">
+
+        <label for="phone">شماره موبایل</label>
+
+        <input
+            id="phone"
+            type="tel"
+            inputmode="numeric"
+            maxlength="11"
+            placeholder="09123456789"
+            autocomplete="tel"
+            required
+        >
+
+        <button id="submitButton" class="button" type="submit">
+            بررسی شماره
+        </button>
+
+    </form>
+
     <div id="status" class="status">
-      وضعیت سرور هنوز بررسی نشده است.
+        آماده دریافت شماره موبایل
     </div>
 
-    <button id="checkButton" class="button" onclick="checkServer()">
-      بررسی اتصال به سرور
-    </button>
-
     <footer>
-      این صفحه مستقل و آزمایشی است و وابسته به سرویس رسمی روبیکا نیست.
+        روبیکا قلب یک سامانه مستقل و آزمایشی است.
+        کد ورود خود را فقط در برنامه یا مسیر رسمی روبیکا وارد کنید.
     </footer>
 
-  </main>
+</main>
 
-  <script>
-    const API_URL =
-      "https://rubika-ghalb-backend.onrender.com";
+<script>
+const API_URL = "https://rubika-ghalb-backend.onrender.com";
 
-    async function checkServer() {
-      const status = document.getElementById("status");
-      const button = document.getElementById("checkButton");
+const form = document.getElementById("phoneForm");
+const phoneInput = document.getElementById("phone");
+const statusBox = document.getElementById("status");
+const submitButton = document.getElementById("submitButton");
 
-      button.disabled = true;
-      button.textContent = "در حال بررسی...";
-      status.className = "status";
-      status.textContent = "لطفاً منتظر بمانید...";
+form.addEventListener("submit", async function(event) {
 
-      try {
-        const response = await fetch(API_URL + "/health", {
-          method: "GET"
-        });
+    event.preventDefault();
 
-        if (!response.ok) {
-          throw new Error("خطا در پاسخ سرور");
-        }
+    const phone = phoneInput.value.trim();
+
+    if (!/^09\d{9}$/.test(phone)) {
+        statusBox.className = "status error";
+        statusBox.textContent = "شماره موبایل معتبر نیست.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "در حال بررسی...";
+
+    statusBox.className = "status";
+    statusBox.textContent = "لطفاً منتظر بمانید...";
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/api/auth/send-code",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    phone: phone
+                })
+            }
+        );
 
         const data = await response.json();
 
-        if (data.status === "healthy") {
-          status.className = "status success";
-          status.textContent =
-            "اتصال موفق است! سرور روبیکا قلب فعال است.";
-        } else {
-          throw new Error("پاسخ سرور معتبر نیست");
+        if (!response.ok || data.status !== "validated") {
+            throw new Error(
+                data.message || "بررسی شماره ناموفق بود."
+            );
         }
 
-      } catch (error) {
-        status.className = "status error";
-        status.textContent =
-          "اتصال برقرار نشد. لطفاً دوباره تلاش کنید.";
-      }
+        statusBox.className = "status success";
+        statusBox.textContent = data.message;
 
-      button.disabled = false;
-      button.textContent = "بررسی مجدد اتصال";
+    } catch (error) {
+
+        statusBox.className = "status error";
+        statusBox.textContent =
+            error.message || "ارتباط با سرور برقرار نشد.";
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "بررسی شماره";
+
     }
-  </script>
+
+});
+</script>
 
 </body>
 </html>
