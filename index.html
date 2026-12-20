@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087e65">
 
-<title>روبیکا قلب ❤️</title>
+<title>روبیکا قلب | Rubika Ghalb</title>
 
 <style>
 * {
@@ -22,16 +22,21 @@ body {
     justify-content: center;
     align-items: center;
     padding: 20px;
+    color: #243b35;
 }
 
 .container {
     width: 100%;
-    max-width: 420px;
+    max-width: 430px;
     background: white;
     border-radius: 25px;
     padding: 30px 24px;
     box-shadow: 0 12px 45px rgba(0,100,75,.12);
+}
+
+.header {
     text-align: center;
+    margin-bottom: 28px;
 }
 
 .logo {
@@ -57,7 +62,25 @@ h1 {
     color: #888;
     font-size: 13px;
     line-height: 2;
-    margin-bottom: 30px;
+}
+
+.status {
+    background: #effaf5;
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #087e65;
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20bd83;
 }
 
 .label {
@@ -65,7 +88,7 @@ h1 {
     text-align: right;
     color: #444;
     font-size: 14px;
-    margin-bottom: 10px;
+    margin-bottom: 11px;
 }
 
 input {
@@ -103,9 +126,9 @@ button:disabled {
     cursor: wait;
 }
 
-#message {
+.message {
     display: none;
-    margin-top: 20px;
+    margin-top: 18px;
     padding: 14px;
     border-radius: 12px;
     font-size: 13px;
@@ -113,57 +136,72 @@ button:disabled {
 }
 
 .info {
-    background: #effaf5;
-    color: #087e65;
-    padding: 13px;
-    border-radius: 12px;
+    background: #f7faf8;
+    border: 1px solid #edf2ef;
+    padding: 14px;
+    border-radius: 13px;
     margin-top: 25px;
     font-size: 12px;
     line-height: 2;
+    color: #718078;
+    text-align: center;
 }
 
 .footer {
     color: #aaa;
     font-size: 11px;
     margin-top: 25px;
+    text-align: center;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<main class="container">
 
-    <div class="logo">❤️</div>
+    <div class="header">
 
-    <h1>روبیکا قلب</h1>
+        <div class="logo">❤️</div>
 
-    <p class="subtitle">
-        به روبیکا قلب خوش آمدید
-        <br>
-        برای ادامه شماره موبایل خود را وارد کنید.
-    </p>
+        <h1>روبیکا قلب</h1>
+
+        <p class="subtitle">
+            به سامانه هوشمند روبیکا قلب خوش آمدید
+            <br>
+            برای شروع شماره موبایل خود را وارد کنید.
+        </p>
+
+    </div>
+
+    <div class="status">
+        <span class="dot"></span>
+        سامانه آماده دریافت شماره است
+    </div>
 
     <form id="loginForm">
 
-        <label class="label">شماره موبایل</label>
+        <label class="label" for="phone">
+            شماره موبایل
+        </label>
 
         <input
-            type="tel"
             id="phone"
+            type="tel"
             placeholder="09123456789"
             maxlength="13"
             autocomplete="tel"
+            inputmode="tel"
             required
         >
 
-        <button id="sendBtn" type="submit">
-            ارسال درخواست کد
+        <button type="submit" id="sendBtn">
+            ادامه و درخواست کد
         </button>
 
     </form>
 
-    <div id="message"></div>
+    <div class="message" id="message"></div>
 
     <div class="info">
         ❤️ روبیکا قلب
@@ -175,105 +213,62 @@ button:disabled {
         Rubika Ghalb © 2026
     </div>
 
-</div>
+</main>
 
 <script>
 
-// آدرس سرور جدید را بعد از ساخت Render وارد می‌کنیم
-const API_BASE = "https://YOUR-NEW-RENDER-ADDRESS.onrender.com";
-
 const form = document.getElementById("loginForm");
 const phoneInput = document.getElementById("phone");
-const sendBtn = document.getElementById("sendBtn");
 const message = document.getElementById("message");
 
-function englishNumbers(value) {
-    return value
+function toEnglish(str) {
+    return str
     .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
     .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
-form.addEventListener("submit", async function(e) {
+function showMessage(text, success) {
+    message.style.display = "block";
+    message.textContent = text;
+
+    message.style.background = success
+        ? "#e8fff2"
+        : "#fff0f0";
+
+    message.style.color = success
+        ? "#087e65"
+        : "#c62828";
+}
+
+form.addEventListener("submit", function(e) {
 
     e.preventDefault();
 
-    let phone = englishNumbers(phoneInput.value.trim())
+    let phone = toEnglish(phoneInput.value.trim())
         .replace(/[\s-]/g, "");
 
     if (phone.startsWith("+98")) {
         phone = "0" + phone.slice(3);
-    }
-
-    if (phone.startsWith("98")) {
+    } else if (phone.startsWith("98")) {
         phone = "0" + phone.slice(2);
     }
 
     if (!/^09\d{9}$/.test(phone)) {
-        showMessage("شماره موبایل معتبر وارد کنید.", false);
-        return;
-    }
-
-    if (API_BASE.includes("YOUR-NEW-RENDER")) {
-        showMessage("سرور هنوز متصل نشده است.", false);
-        return;
-    }
-
-    sendBtn.disabled = true;
-    sendBtn.textContent = "در حال ارسال درخواست...";
-
-    try {
-
-        const response = await fetch(
-            API_BASE + "/api/auth/send-code",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    phone: phone
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                data.detail || "ارسال درخواست ناموفق بود."
-            );
-        }
 
         showMessage(
-            "درخواست ارسال کد با موفقیت ثبت شد. پاسخ سرور را بررسی کنید.",
-            true
-        );
-
-    } catch (error) {
-
-        showMessage(
-            "خطا در ارتباط با سرور: " + error.message,
+            "لطفاً شماره موبایل معتبر وارد کنید.",
             false
         );
 
-    } finally {
-
-        sendBtn.disabled = false;
-        sendBtn.textContent = "ارسال درخواست کد";
-
+        return;
     }
 
+    showMessage(
+        "شماره موبایل معتبر است. اتصال به سرویس ارسال کد در مرحله بعد انجام می‌شود.",
+        true
+    );
+
 });
-
-function showMessage(text, success) {
-
-    message.style.display = "block";
-    message.textContent = text;
-
-    message.style.background = success ? "#e8fff2" : "#fff0f0";
-    message.style.color = success ? "#087e65" : "#c62828";
-
-}
 
 </script>
 
