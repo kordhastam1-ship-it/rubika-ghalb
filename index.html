@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e65">
+
+<title>روبیکا قلب ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(145deg,#e9fff7,#f5fffb);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 25px;
+    padding: 30px 24px;
+    box-shadow: 0 12px 45px rgba(0,100,75,.12);
+    text-align: center;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg,#087e65,#16b58c);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 20px #087e6530;
+}
+
+h1 {
+    color: #087e65;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.label {
+    display: block;
+    text-align: right;
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #dcece6;
+    border-radius: 13px;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+    direction: ltr;
+    background: #fafffd;
+}
+
+input:focus {
+    border-color: #087e65;
+    box-shadow: 0 0 0 3px #087e6515;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#087e65,#13a982);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info {
+    background: #effaf5;
+    color: #087e65;
+    padding: 13px;
+    border-radius: 12px;
+    margin-top: 25px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer {
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">❤️</div>
+
+    <h1>روبیکا قلب</h1>
+
+    <p class="subtitle">
+        به روبیکا قلب خوش آمدید
+        <br>
+        برای ادامه شماره موبایل خود را وارد کنید.
+    </p>
+
+    <form id="loginForm">
+
+        <label class="label">شماره موبایل</label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="09123456789"
+            maxlength="13"
+            autocomplete="tel"
+            required
+        >
+
+        <button id="sendBtn" type="submit">
+            ارسال درخواست کد
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <div class="info">
+        ❤️ روبیکا قلب
+        <br>
+        مدیریت آسان و هوشمند حساب روبیکا
+    </div>
+
+    <div class="footer">
+        Rubika Ghalb © 2026
+    </div>
+
+</div>
+
+<script>
+
+// آدرس سرور جدید را بعد از ساخت Render وارد می‌کنیم
+const API_BASE = "https://YOUR-NEW-RENDER-ADDRESS.onrender.com";
+
+const form = document.getElementById("loginForm");
+const phoneInput = document.getElementById("phone");
+const sendBtn = document.getElementById("sendBtn");
+const message = document.getElementById("message");
+
+function englishNumbers(value) {
+    return value
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    let phone = englishNumbers(phoneInput.value.trim())
+        .replace(/[\s-]/g, "");
+
+    if (phone.startsWith("+98")) {
+        phone = "0" + phone.slice(3);
+    }
+
+    if (phone.startsWith("98")) {
+        phone = "0" + phone.slice(2);
+    }
+
+    if (!/^09\d{9}$/.test(phone)) {
+        showMessage("شماره موبایل معتبر وارد کنید.", false);
+        return;
+    }
+
+    if (API_BASE.includes("YOUR-NEW-RENDER")) {
+        showMessage("سرور هنوز متصل نشده است.", false);
+        return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "در حال ارسال درخواست...";
+
+    try {
+
+        const response = await fetch(
+            API_BASE + "/api/auth/send-code",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    phone: phone
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "ارسال درخواست ناموفق بود."
+            );
+        }
+
+        showMessage(
+            "درخواست ارسال کد با موفقیت ثبت شد. پاسخ سرور را بررسی کنید.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "خطا در ارتباط با سرور: " + error.message,
+            false
+        );
+
+    } finally {
+
+        sendBtn.disabled = false;
+        sendBtn.textContent = "ارسال درخواست کد";
+
+    }
+
+});
+
+function showMessage(text, success) {
+
+    message.style.display = "block";
+    message.textContent = text;
+
+    message.style.background = success ? "#e8fff2" : "#fff0f0";
+    message.style.color = success ? "#087e65" : "#c62828";
+
+}
+
+</script>
+
+</body>
+</html>
