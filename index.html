@@ -7,159 +7,131 @@
 <title>روبیکا قلب</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#e8f7ef,#f8fffb);
+color:#183b2c;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:18px
 }
-
-body {
-    margin: 0;
-    font-family: Tahoma, Arial, sans-serif;
-    background: linear-gradient(145deg, #e8f7ef, #f8fffb);
-    color: #183b2c;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
+.container{
+width:100%;
+max-width:420px;
+background:white;
+border-radius:25px;
+padding:30px 22px;
+text-align:center;
+box-shadow:0 12px 40px rgba(0,80,50,.12)
 }
-
-.container {
-    width: 100%;
-    max-width: 420px;
-    background: white;
-    border-radius: 25px;
-    padding: 30px 22px;
-    text-align: center;
-    box-shadow: 0 12px 40px rgba(0, 80, 50, 0.12);
+.logo{
+width:75px;
+height:75px;
+border-radius:23px;
+background:#e4f6ec;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0 auto 15px;
+font-size:40px
 }
-
-.logo {
-    width: 75px;
-    height: 75px;
-    border-radius: 23px;
-    background: #e4f6ec;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 15px;
-    font-size: 40px;
+h1{
+margin:10px 0;
+color:#087b55;
+font-size:25px
 }
-
-h1 {
-    margin: 10px 0;
-    color: #087b55;
-    font-size: 25px;
+.subtitle{
+color:#718078;
+font-size:13px;
+line-height:2;
+margin-bottom:22px
 }
-
-.subtitle {
-    color: #718078;
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 22px;
+.status{
+background:#e9f8ef;
+color:#087b55;
+padding:12px;
+border-radius:12px;
+font-size:13px;
+margin-bottom:20px;
+line-height:2
 }
-
-.status {
-    background: #e9f8ef;
-    color: #087b55;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 13px;
-    margin-bottom: 20px;
+label{
+display:block;
+text-align:right;
+margin-bottom:9px;
+font-size:14px;
+font-weight:bold
 }
-
-label {
-    display: block;
-    text-align: right;
-    margin-bottom: 9px;
-    font-size: 14px;
-    font-weight: bold;
+input{
+width:100%;
+padding:15px;
+border:1px solid #dce9e1;
+border-radius:12px;
+font-size:18px;
+text-align:center;
+outline:none;
+direction:ltr;
+margin-bottom:15px;
+background:#fbfefc
 }
-
-input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #dce9e1;
-    border-radius: 12px;
-    font-size: 18px;
-    text-align: center;
-    outline: none;
-    direction: ltr;
-    margin-bottom: 15px;
-    background: #fbfefc;
+input:focus{
+border-color:#087b55;
+box-shadow:0 0 0 3px rgba(8,123,85,.08)
 }
-
-input:focus {
-    border-color: #087b55;
-    box-shadow: 0 0 0 3px rgba(8, 123, 85, 0.08);
+button{
+width:100%;
+border:none;
+border-radius:12px;
+padding:15px;
+background:#087b55;
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+margin-top:5px
 }
-
-button {
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    padding: 15px;
-    background: #087b55;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 5px;
+button:disabled{
+opacity:.6;
+cursor:wait
 }
-
-button:active {
-    transform: scale(0.98);
+.secondary{
+background:#eaf5ee;
+color:#087b55;
+margin-top:12px
 }
-
-.secondary {
-    background: #eaf5ee;
-    color: #087b55;
-    margin-top: 12px;
+.message{
+display:none;
+padding:12px;
+border-radius:10px;
+font-size:13px;
+line-height:1.9;
+margin-top:15px
 }
-
-.message {
-    display: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-top: 15px;
+.success{
+display:block;
+background:#e8f8ed;
+color:#087b55
 }
-
-.success {
-    display: block;
-    background: #e8f8ed;
-    color: #087b55;
+.error{
+display:block;
+background:#fff0ef;
+color:#bd3939
 }
-
-.error {
-    display: block;
-    background: #fff0ef;
-    color: #bd3939;
+.page{
+display:none
 }
-
-.demo {
-    background: #fff8e6;
-    color: #85621c;
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 12px;
-    line-height: 2;
-    margin: 15px 0;
+.page.active{
+display:block
 }
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-footer {
-    color: #91a197;
-    font-size: 11px;
-    line-height: 2;
-    margin-top: 28px;
+footer{
+color:#91a197;
+font-size:11px;
+line-height:2;
+margin-top:28px
 }
 </style>
 </head>
@@ -168,204 +140,174 @@ footer {
 
 <div class="container">
 
-    <div class="logo">❤️</div>
+<div class="logo">❤️</div>
 
-    <h1>روبیکا قلب</h1>
+<h1>روبیکا قلب</h1>
 
-    <div class="subtitle">
-        به سامانه آزمایشی روبیکا قلب خوش آمدید
-    </div>
+<div class="subtitle">
+سامانه اتصال به روبیکا
+</div>
 
-    <!-- صفحه اول -->
-    <div id="phonePage" class="page active">
+<div id="phonePage" class="page active">
 
-        <div class="status">
-            سامانه آماده دریافت شماره است
-        </div>
+<div class="status">
+برای شروع، شماره موبایل حساب روبیکای خود را وارد کنید.
+</div>
 
-        <label for="phone">شماره موبایل</label>
+<label for="phone">شماره موبایل</label>
 
-        <input
-            id="phone"
-            type="tel"
-            inputmode="numeric"
-            maxlength="13"
-            placeholder="09123456789"
-        >
+<input
+id="phone"
+type="tel"
+inputmode="numeric"
+maxlength="13"
+placeholder="09123456789"
+autocomplete="tel"
+>
 
-        <button onclick="continuePhone()">
-            ادامه و درخواست کد
-        </button>
+<button id="sendButton" onclick="sendRequest()">
+ادامه و اتصال
+</button>
 
-        <div id="phoneMessage" class="message"></div>
+<div id="phoneMessage" class="message"></div>
 
-    </div>
+</div>
 
-    <!-- صفحه دوم -->
-    <div id="codePage" class="page">
+<div id="resultPage" class="page">
 
-        <div class="status">
-            مرحله دوم: آزمایش کد تأیید
-        </div>
+<div style="font-size:55px;margin:15px">📱</div>
 
-        <p class="subtitle">
-            شماره واردشده:
-            <strong id="shownPhone"></strong>
-        </p>
+<h2 style="color:#087b55">درخواست ثبت شد</h2>
 
-        <div class="demo">
-            این صفحه فقط نمایشی است و به روبیکا متصل نیست.
-            <br>
-            کد آزمایشی برای تست: <strong>123456</strong>
-            <br>
-            کد واقعی روبیکا را اینجا وارد نکنید.
-        </div>
+<p class="subtitle" id="resultText"></p>
 
-        <label for="code">کد آزمایشی</label>
+<button class="secondary" onclick="backToPhone()">
+بازگشت و اصلاح شماره
+</button>
 
-        <input
-            id="code"
-            type="text"
-            inputmode="numeric"
-            maxlength="6"
-            placeholder="123456"
-        >
+</div>
 
-        <button onclick="checkCode()">
-            بررسی کد آزمایشی
-        </button>
-
-        <button class="secondary" onclick="backToPhone()">
-            بازگشت و اصلاح شماره
-        </button>
-
-        <div id="codeMessage" class="message"></div>
-
-    </div>
-
-    <!-- صفحه موفقیت -->
-    <div id="successPage" class="page">
-
-        <div style="font-size:60px;margin:20px;">✅</div>
-
-        <h2 style="color:#087b55;">
-            آزمایش موفق بود
-        </h2>
-
-        <p class="subtitle">
-            کد آزمایشی درست وارد شد.
-            <br>
-            این نتیجه به معنی ورود به حساب روبیکا نیست.
-        </p>
-
-        <button onclick="restart()">
-            بازگشت به صفحه اول
-        </button>
-
-    </div>
-
-    <footer>
-        ❤️ روبیکا قلب
-        <br>
-        مدیریت آسان و هوشمند حساب روبیکا
-        <br>
-        Rubika Ghalb © 2026
-    </footer>
+<footer>
+❤️ روبیکا قلب
+<br>
+Rubika Ghalb © 2026
+</footer>
 
 </div>
 
 <script>
 
-function englishNumbers(value) {
-    return value
-        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const API_URL = "https://YOUR-RENDER-SERVICE.onrender.com";
+
+function englishNumbers(value){
+return value
+.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
-function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
 }
 
-function showMessage(id, text, type) {
-    const box = document.getElementById(id);
-    box.textContent = text;
-    box.className = "message " + type;
+function showMessage(id,text,type){
+const box=document.getElementById(id);
+box.textContent=text;
+box.className="message "+type;
 }
 
-function continuePhone() {
+function normalizePhone(value){
 
-    let phone = englishNumbers(
-        document.getElementById("phone").value.trim()
-    );
+let phone=englishNumbers(value).replace(/\D/g,"");
 
-    phone = phone.replace(/\s+/g, "");
-
-    if (phone.startsWith("+98")) {
-        phone = "0" + phone.substring(3);
-    } else if (phone.startsWith("98")) {
-        phone = "0" + phone.substring(2);
-    }
-
-    if (!/^09\d{9}$/.test(phone)) {
-        showMessage(
-            "phoneMessage",
-            "شماره موبایل معتبر نیست. شماره را با 09 وارد کنید.",
-            "error"
-        );
-        return;
-    }
-
-    document.getElementById("phone").value = phone;
-    document.getElementById("shownPhone").textContent = phone;
-
-    document.getElementById("code").value = "";
-    document.getElementById("codeMessage").className = "message";
-
-    showPage("codePage");
+if(phone.startsWith("98")){
+phone="0"+phone.slice(2);
 }
 
-function checkCode() {
-
-    const code = englishNumbers(
-        document.getElementById("code").value.trim()
-    );
-
-    if (!/^\d{6}$/.test(code)) {
-        showMessage(
-            "codeMessage",
-            "لطفاً یک کد آزمایشی شش‌رقمی وارد کنید.",
-            "error"
-        );
-        return;
-    }
-
-    if (code === "123456") {
-        showPage("successPage");
-    } else {
-        showMessage(
-            "codeMessage",
-            "کد آزمایشی اشتباه است. برای تست از 123456 استفاده کن.",
-            "error"
-        );
-    }
+return phone;
 }
 
-function backToPhone() {
-    document.getElementById("phoneMessage").className = "message";
-    showPage("phonePage");
+async function sendRequest(){
+
+const phone=normalizePhone(
+document.getElementById("phone").value
+);
+
+const button=document.getElementById("sendButton");
+
+if(!/^09\d{9}$/.test(phone)){
+showMessage(
+"phoneMessage",
+"شماره موبایل معتبر نیست. شماره را با 09 وارد کنید.",
+"error"
+);
+return;
 }
 
-function restart() {
-    document.getElementById("phone").value = "";
-    document.getElementById("code").value = "";
-    document.getElementById("phoneMessage").className = "message";
-    document.getElementById("codeMessage").className = "message";
+if(API_URL.includes("YOUR-RENDER-SERVICE")){
+showMessage(
+"phoneMessage",
+"آدرس سرور هنوز تنظیم نشده است. ابتدا بک‌اند را روی Render منتشر کنید.",
+"error"
+);
+return;
+}
 
-    showPage("phonePage");
+button.disabled=true;
+button.textContent="در حال اتصال به سرور...";
+
+try{
+
+const response=await fetch(
+API_URL+"/api/auth/send-code",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+phone:phone
+})
+}
+);
+
+const data=await response.json();
+
+if(!response.ok){
+throw new Error(
+data.detail ||
+data.message ||
+"خطا در ارتباط با سرور"
+);
+}
+
+document.getElementById("resultText").textContent=
+data.message ||
+"درخواست شما به سرور ارسال شد. برای ادامه، دستورالعمل رسمی احراز هویت را دنبال کنید.";
+
+showPage("resultPage");
+
+}catch(error){
+
+showMessage(
+"phoneMessage",
+error.message ||
+"ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.",
+"error"
+);
+
+}finally{
+
+button.disabled=false;
+button.textContent="ادامه و اتصال";
+
+}
+}
+
+function backToPhone(){
+showPage("phonePage");
 }
 
 </script>
