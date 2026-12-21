@@ -153,7 +153,7 @@ footer {
         >
 
         <button id="submitButton" class="button" type="submit">
-            بررسی شماره
+            بررسی شماره و اتصال به سرور
         </button>
 
     </form>
@@ -164,12 +164,13 @@ footer {
 
     <footer>
         روبیکا قلب یک سامانه مستقل و آزمایشی است.
-        کد ورود خود را فقط در برنامه یا مسیر رسمی روبیکا وارد کنید.
+        کد ورود را فقط در برنامه رسمی روبیکا وارد کنید.
     </footer>
 
 </main>
 
 <script>
+
 const API_URL = "https://rubika-ghalb-backend.onrender.com";
 
 const form = document.getElementById("phoneForm");
@@ -184,16 +185,18 @@ form.addEventListener("submit", async function(event) {
     const phone = phoneInput.value.trim();
 
     if (!/^09\d{9}$/.test(phone)) {
+
         statusBox.className = "status error";
         statusBox.textContent = "شماره موبایل معتبر نیست.";
+
         return;
     }
 
     submitButton.disabled = true;
-    submitButton.textContent = "در حال بررسی...";
+    submitButton.textContent = "در حال اتصال به سرور...";
 
     statusBox.className = "status";
-    statusBox.textContent = "لطفاً منتظر بمانید...";
+    statusBox.textContent = "در حال ارسال شماره به Render...";
 
     try {
 
@@ -213,28 +216,36 @@ form.addEventListener("submit", async function(event) {
         const data = await response.json();
 
         if (!response.ok || data.status !== "validated") {
+
             throw new Error(
-                data.message || "بررسی شماره ناموفق بود."
+                data.message || "درخواست ناموفق بود."
             );
+
         }
 
         statusBox.className = "status success";
-        statusBox.textContent = data.message;
+
+        statusBox.textContent =
+            "اتصال موفق بود! " + data.message;
 
     } catch (error) {
 
         statusBox.className = "status error";
+
         statusBox.textContent =
-            error.message || "ارتباط با سرور برقرار نشد.";
+            "خطا: " + (error.message || "ارتباط برقرار نشد.");
 
     } finally {
 
         submitButton.disabled = false;
-        submitButton.textContent = "بررسی شماره";
+
+        submitButton.textContent =
+            "بررسی شماره و اتصال به سرور";
 
     }
 
 });
+
 </script>
 
 </body>
