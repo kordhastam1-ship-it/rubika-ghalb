@@ -2,153 +2,208 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
 <title>روبیکا قلب</title>
+
 <style>
-*{box-sizing:border-box}
+*{
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
 body{
- margin:0;
- font-family:Tahoma,sans-serif;
- background:#f1f5f3;
- color:#183b2d;
+    margin:0;
+    background:#101b2d;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
 }
-header{
- background:#08764c;
- color:white;
- text-align:center;
- padding:25px 15px;
+.container{
+    width:100%;
+    max-width:420px;
+    background:#1b2940;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 35px #0005;
 }
-header h1{margin:0 0 8px}
-main{
- max-width:650px;
- margin:25px auto;
- padding:15px;
+.logo{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:10px;
 }
-.card{
- background:white;
- padding:20px;
- border-radius:16px;
- box-shadow:0 3px 15px #0001;
- margin-bottom:16px;
+h2{
+    text-align:center;
+    margin:10px 0;
+    color:#55d6a5;
+}
+.description{
+    text-align:center;
+    color:#bdc9d8;
+    font-size:13px;
+    line-height:2;
+    margin-bottom:25px;
+}
+label{
+    display:block;
+    margin-bottom:10px;
+}
+input{
+    width:100%;
+    padding:15px;
+    border:1px solid #40516b;
+    border-radius:12px;
+    background:#101b2d;
+    color:white;
+    font-size:16px;
+    direction:ltr;
+    text-align:center;
+    outline:none;
 }
 button{
- width:100%;
- border:0;
- padding:15px;
- border-radius:12px;
- font-size:16px;
- cursor:pointer;
- margin-top:10px;
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:0;
+    border-radius:12px;
+    background:#16a878;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
 }
-.primary{background:#08764c;color:white}
-.danger{background:#c62828;color:white}
-button:disabled{opacity:.5}
-#status{
- text-align:center;
- padding:12px;
- color:#08764c;
+button:disabled{
+    opacity:.5;
 }
-#channels{
- max-height:400px;
- overflow:auto;
+#result{
+    margin-top:20px;
+    padding:15px;
+    background:#101b2d;
+    border-radius:12px;
+    line-height:2;
+    font-size:13px;
+    display:none;
+    overflow-wrap:anywhere;
 }
-.channel{
- padding:12px;
- border-bottom:1px solid #eee;
+.footer{
+    text-align:center;
+    color:#8494aa;
+    font-size:11px;
+    margin-top:25px;
 }
-.small{color:#777;font-size:13px}
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>❤️ روبیکا قلب</h1>
-<div>مدیریت کانال‌های روبیکا</div>
-</header>
+<div class="container">
 
-<main>
+    <div class="logo">💚</div>
 
-<div class="card">
-<h3>وضعیت حساب</h3>
-<div id="status">آماده اتصال به سرور</div>
-<button class="primary" onclick="loadChannels()">
-دریافت فهرست کانال‌ها
-</button>
+    <h2>روبیکا قلب</h2>
+
+    <div class="description">
+        سامانه مدیریت حساب روبیکا<br>
+        برای آزمایش اتصال حساب شخصی
+    </div>
+
+    <label>شماره موبایل خودت را وارد کن:</label>
+
+    <input
+        type="tel"
+        id="phone"
+        placeholder="09123456789"
+        maxlength="13"
+        autocomplete="tel"
+    >
+
+    <button id="sendBtn" onclick="sendCode()">
+        ارسال کد ورود
+    </button>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        Rubika Ghalb — نسخه آزمایشی
+    </div>
+
 </div>
-
-<div class="card">
-<h3>فهرست کانال‌ها</h3>
-<p>تعداد کانال‌ها: <b id="count">۰</b></p>
-<div id="channels">
-<div class="small">هنوز فهرستی دریافت نشده است.</div>
-</div>
-</div>
-
-<div class="card">
-<h3>عملیات</h3>
-<button class="danger" onclick="leaveAll()">
-ترک همه کانال‌ها
-</button>
-<div id="progress"></div>
-</div>
-
-</main>
 
 <script>
-const API = "https://rubika-ghalb-backend.onrender.com";
 
-let channels = [];
+const API_URL = "https://rubika-ghalb-backend.onrender.com";
 
-function message(text){
- document.getElementById("status").textContent=text;
+async function sendCode(){
+
+    const phoneInput = document.getElementById("phone");
+    const result = document.getElementById("result");
+    const button = document.getElementById("sendBtn");
+
+    let phone = phoneInput.value.trim();
+
+    phone = phone.replace(/\s/g,"");
+
+    if(!/^09\d{9}$/.test(phone)){
+        showResult("شماره موبایل معتبر نیست.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "در حال اتصال...";
+
+    showResult("در حال ارتباط با سرور روبیکا...");
+
+    try{
+
+        const response = await fetch(
+            API_URL + "/api/auth/send-code",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    phone:phone
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(!response.ok){
+            showResult(data.detail || data.message || "خطا در ارسال درخواست");
+            return;
+        }
+
+        showResult(
+            data.message || "پاسخ سرور دریافت شد."
+        );
+
+    }catch(error){
+
+        showResult(
+            "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کن."
+        );
+
+    }finally{
+
+        button.disabled = false;
+        button.textContent = "ارسال کد ورود";
+
+    }
 }
 
-async function loadChannels(){
- message("در حال دریافت اطلاعات...");
- try{
-  const response=await fetch(API+"/channels");
-  const data=await response.json();
+function showResult(message){
 
-  if(!response.ok) throw new Error(data.detail||"خطای سرور");
+    const result = document.getElementById("result");
 
-  channels=data.channels||[];
+    result.style.display = "block";
+    result.textContent = message;
 
-  document.getElementById("count").textContent=channels.length;
-
-  document.getElementById("channels").innerHTML=
-   channels.map((c,i)=>`
-    <div class="channel">${i+1}. ${escapeHTML(c.title)}</div>
-   `).join("");
-
-  message("فهرست کانال‌ها دریافت شد.");
- }catch(e){
-  message("خطا در اتصال: "+e.message);
- }
 }
 
-function escapeHTML(text){
- return String(text).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#039;"
- }[c]));
-}
-
-async function leaveAll(){
- if(!channels.length){
-  alert("ابتدا فهرست کانال‌ها را دریافت کن.");
-  return;
- }
-
- const confirmAction=confirm(
-  "آیا مطمئنی می‌خواهی همه "+channels.length+
-  " کانال را ترک کنی؟ این عملیات قابل بازگشت نیست."
- );
-
- if(!confirmAction)return;
-
- message("این عملیات هنوز به بک‌اند متصل نشده است.");
- alert("ابتدا باید API امن مدیریت کانال‌ها در سرور راه‌اندازی شود.");
-}
 </script>
 
 </body>
