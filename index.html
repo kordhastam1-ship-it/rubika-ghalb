@@ -3,95 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b2d">
-<title>روبیکا قلب</title>
+<meta name="theme-color" content="#0b1220">
+<title>مدیریت کانال و گپ روبیکا</title>
 
 <style>
-*{
-    box-sizing:border-box;
-    font-family:Tahoma,sans-serif;
+:root {
+    --bg: #0b1220;
+    --card: #131f33;
+    --card2: #192943;
+    --text: #f1f5f9;
+    --muted: #9aabc3;
+    --blue: #5295ff;
+    --green: #2bd99a;
+    --red: #ff6577;
+    --border: #283a55;
 }
-body{
-    margin:0;
-    background:#101b2d;
-    color:white;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
 }
-.container{
-    width:100%;
-    max-width:420px;
-    background:#1b2940;
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 10px 35px #0005;
+
+.container {
+    width: min(100% - 24px, 680px);
+    margin: 0 auto;
+    padding: 20px 0;
 }
-.logo{
-    text-align:center;
-    font-size:55px;
-    margin-bottom:10px;
+
+.header {
+    text-align: center;
+    padding: 20px 8px;
 }
-h2{
-    text-align:center;
-    margin:10px 0;
-    color:#55d6a5;
+
+.logo { font-size: 42px; }
+
+h1 {
+    font-size: 23px;
+    margin: 5px 0;
 }
-.description{
-    text-align:center;
-    color:#bdc9d8;
-    font-size:13px;
-    line-height:2;
-    margin-bottom:25px;
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
 }
-label{
-    display:block;
-    margin-bottom:10px;
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px #00000018;
 }
-input{
-    width:100%;
-    padding:15px;
-    border:1px solid #40516b;
-    border-radius:12px;
-    background:#101b2d;
-    color:white;
-    font-size:16px;
-    direction:ltr;
-    text-align:center;
-    outline:none;
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 12px;
 }
-button{
-    width:100%;
-    padding:15px;
-    margin-top:15px;
-    border:0;
-    border-radius:12px;
-    background:#16a878;
-    color:white;
-    font-size:16px;
-    font-weight:bold;
-    cursor:pointer;
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #cbd5e1;
+    font-size: 13px;
 }
-button:disabled{
-    opacity:.5;
+
+input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: #0b1628;
+    color: white;
+    font-size: 16px;
+    outline: none;
 }
-#result{
-    margin-top:20px;
-    padding:15px;
-    background:#101b2d;
-    border-radius:12px;
-    line-height:2;
-    font-size:13px;
-    display:none;
-    overflow-wrap:anywhere;
+
+input:focus { border-color: var(--blue); }
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--blue);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 12px;
+    cursor: pointer;
+    font-family: inherit;
 }
-.footer{
-    text-align:center;
-    color:#8494aa;
-    font-size:11px;
-    margin-top:25px;
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: var(--card2);
+    border: 1px solid var(--border);
+}
+
+button.danger { background: #a83249; }
+button.green { background: #087e5a; }
+.hidden { display: none !important; }
+
+.message {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #0b1628;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.message.error {
+    color: #ff9eaa;
+    border: 1px solid #713342;
+}
+
+.message.success {
+    color: #72edbd;
+    border: 1px solid #245e4d;
+}
+
+.account {
+    color: var(--green);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.operation-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.operation-title span { font-size: 26px; }
+.operation-title h2 { margin: 0; }
+
+.progress-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0 18px;
+}
+
+.ring {
+    width: 154px;
+    height: 154px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--green) 0deg, #26374e 0deg);
+    position: relative;
+}
+
+.ring::before {
+    content: "";
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: var(--card);
+}
+
+.ring-content {
+    z-index: 1;
+    text-align: center;
+}
+
+.percent {
+    font-size: 31px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.percent-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 8px 0 14px;
+}
+
+.stat {
+    background: #0d192b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 23px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat.ok .stat-value { color: var(--green); }
+.stat.bad .stat-value { color: var(--red); }
+.stat.total .stat-value { color: var(--blue); }
+
+.small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notice {
+    background: #302717;
+    color: #f7d68b;
+    border: 1px solid #5b4828;
+    padding: 11px;
+    border-radius: 11px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.manager-button {
+    width: 100%;
+    max-width: 250px;
+    display: block;
+    margin: 0 auto;
+    padding: 16px;
+    background: linear-gradient(135deg, #245db5, #192943);
+    border: 1px solid #5295ff;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #0003;
+}
+
+.manager-bottom {
+    text-align: center;
+    padding: 28px 0 10px;
+}
+
+.manager-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.manager-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 25px 20px;
+    border-radius: 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #192943, #0b1220);
+    border: 1px solid #5295ff;
+    box-shadow: 0 15px 45px #0008;
+    animation: managerShow .25s ease;
+}
+
+.manager-icon {
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+.manager-box h2 {
+    color: #72b0ff;
+    font-size: 21px;
+    margin: 8px 0 18px;
+}
+
+.manager-name {
+    color: #2bd99a;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.manager-id {
+    display: inline-block;
+    direction: ltr;
+    color: #72b0ff;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 8px 0 15px;
+    padding: 5px 12px;
+    border: 1px solid #283a55;
+    border-radius: 10px;
+    background: #0b1628;
+}
+
+.manager-id:hover { background: #192943; }
+
+.manager-description {
+    color: #f1f5f9;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.manager-close {
+    background: #245db5;
+    margin-top: 20px;
+}
+
+@keyframes managerShow {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 380px) {
+    .card { padding: 14px; }
+
+    .ring {
+        width: 140px;
+        height: 140px;
+    }
+
+    .ring::before {
+        width: 116px;
+        height: 116px;
+    }
 }
 </style>
 </head>
@@ -100,110 +354,736 @@ button:disabled{
 
 <div class="container">
 
-    <div class="logo">💚</div>
+<header class="header">
+    <div class="logo">🧹</div>
+    <h1>مدیریت کانال و گپ روبیکا</h1>
+    <div class="subtitle">
+        مدیریت کانال‌ها و گروه‌های حساب خودت
+    </div>
+</header>
 
-    <h2>روبیکا قلب</h2>
+<div id="managerModal"
+     class="manager-overlay hidden"
+     onclick="closeManagerOutside(event)">
 
-    <div class="description">
-        سامانه مدیریت حساب روبیکا<br>
-        برای آزمایش اتصال حساب شخصی
+    <div class="manager-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="managerTitle">
+
+        <div class="manager-icon">👨‍💻</div>
+        <h2 id="managerTitle">مدیر سایت</h2>
+
+        <div class="manager-name">
+            برنامه‌نویس و طراح سایت
+            <br>
+            مسلم نوری
+        </div>
+
+        <a class="manager-id"
+           href="https://rubika.ir/ISLAMIC_Al_KORDI"
+           target="_blank"
+           rel="noopener noreferrer">
+            @ISLAMIC_Al_KORDI
+        </a>
+
+        <div class="manager-description">
+            📩 جهت ارتباط با ما در روبیکا با آیدی بالا پیام بدین.
+            <br><br>
+            💚 هدف ما خدمات‌رسانی بهتر در روبیکا برای شماست.
+        </div>
+
+        <button type="button"
+                class="manager-close"
+                onclick="closeManager()">
+            بستن پنجره
+        </button>
+    </div>
+</div>
+
+<div class="notice">
+    🤖 با این سایت می‌تونی تمام کانال‌ها یا تمام گروه‌های روبیکای خودت رو به‌صورت خودکار و رباتیک ترک کنی! 🚀
+</div>
+
+<section class="card" id="loginCard">
+
+    <h2>🔐 ورود به حساب روبیکا</h2>
+
+    <div id="phoneStep">
+        <label for="phone">شماره تلفن</label>
+
+        <input id="phone"
+               type="tel"
+               inputmode="tel"
+               autocomplete="tel"
+               placeholder="مثلاً 09123456789">
+
+        <button id="sendCodeBtn" onclick="sendCode()">
+            ارسال کد ورود
+        </button>
     </div>
 
-    <label>شماره موبایل خودت را وارد کن:</label>
+    <div id="codeStep" class="hidden">
 
-    <input
-        type="tel"
-        id="phone"
-        placeholder="09123456789"
-        maxlength="13"
-        autocomplete="tel"
-    >
+        <label for="code">کد تأیید پیامکی</label>
 
-    <button id="sendBtn" onclick="sendCode()">
-        ارسال کد ورود
+        <input id="code"
+               type="text"
+               inputmode="numeric"
+               autocomplete="one-time-code"
+               maxlength="8"
+               placeholder="کد دریافتی">
+
+        <button id="verifyBtn" onclick="verifyCode()">
+            تأیید و ورود
+        </button>
+
+        <button class="secondary" onclick="resetLogin()">
+            بازگشت
+        </button>
+    </div>
+
+    <div id="loginMessage" class="message">
+        شماره خودت را وارد کن تا کد ورود درخواست شود.
+    </div>
+
+</section>
+
+<section id="dashboard" class="hidden">
+
+    <div class="card">
+        <h2>✅ حساب متصل شد</h2>
+
+        <div class="account" id="accountStatus">
+            ورود موفق
+        </div>
+
+        <button class="secondary" onclick="refreshAll()">
+            🔄 به‌روزرسانی اطلاعات
+        </button>
+
+        <button class="danger" onclick="logoutLocal()">
+            خروج از سایت
+        </button>
+
+        <div class="small">
+            خروج از سایت نشست ذخیره‌شده در همین صفحه را پاک می‌کند.
+            برای خروج از حساب روبیکا، از تنظیمات رسمی روبیکا استفاده کن.
+        </div>
+    </div>
+
+    <section class="card">
+
+        <div class="operation-title">
+            <span>📢</span>
+            <h2>ترک کانال‌ها</h2>
+        </div>
+
+        <div class="progress-area">
+            <div class="ring" id="channelRing">
+                <div class="ring-content">
+                    <div class="percent" id="channelPercent">۰٪</div>
+                    <div class="percent-label">پیشرفت</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat total">
+                <div class="stat-value" id="channelTotal">۰</div>
+                <div class="stat-label">کل کانال‌ها</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-value" id="channelCurrent">۰</div>
+                <div class="stat-label">بررسی‌شده</div>
+            </div>
+
+            <div class="stat ok">
+                <div class="stat-value" id="channelCompleted">۰</div>
+                <div class="stat-label">درخواست‌های موفق</div>
+            </div>
+
+            <div class="stat bad">
+                <div class="stat-value" id="channelFailed">۰</div>
+                <div class="stat-label">خطاها</div>
+            </div>
+        </div>
+
+        <div class="message" id="channelMessage">
+            برای دریافت فهرست کانال‌ها، اطلاعات را به‌روزرسانی کن.
+        </div>
+
+        <button id="channelStartBtn"
+                onclick="startOperation('channels')">
+            شروع ترک کانال‌ها
+        </button>
+
+        <button id="channelStopBtn"
+                class="danger hidden"
+                onclick="stopOperation('channels')">
+            توقف عملیات کانال‌ها
+        </button>
+
+    </section>
+
+    <section class="card">
+
+        <div class="operation-title">
+            <span>👥</span>
+            <h2>ترک گپ‌ها</h2>
+        </div>
+
+        <div class="progress-area">
+            <div class="ring" id="groupRing">
+                <div class="ring-content">
+                    <div class="percent" id="groupPercent">۰٪</div>
+                    <div class="percent-label">پیشرفت</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat total">
+                <div class="stat-value" id="groupTotal">۰</div>
+                <div class="stat-label">کل گپ‌ها</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-value" id="groupCurrent">۰</div>
+                <div class="stat-label">بررسی‌شده</div>
+            </div>
+
+            <div class="stat ok">
+                <div class="stat-value" id="groupCompleted">۰</div>
+                <div class="stat-label">درخواست‌های موفق</div>
+            </div>
+
+            <div class="stat bad">
+                <div class="stat-value" id="groupFailed">۰</div>
+                <div class="stat-label">خطاها</div>
+            </div>
+        </div>
+
+        <div class="message" id="groupMessage">
+            برای دریافت فهرست گپ‌ها، اطلاعات را به‌روزرسانی کن.
+        </div>
+
+        <button id="groupStartBtn"
+                class="green"
+                onclick="startOperation('groups')">
+            شروع ترک گپ‌ها
+        </button>
+
+        <button id="groupStopBtn"
+                class="danger hidden"
+                onclick="stopOperation('groups')">
+            توقف عملیات گپ‌ها
+        </button>
+
+    </section>
+
+</section>
+
+<div class="manager-bottom">
+    <button type="button"
+            class="manager-button"
+            onclick="openManager()">
+        👨‍💻 مدیر سایت
     </button>
-
-    <div id="result"></div>
-
-    <div class="footer">
-        Rubika Ghalb — نسخه آزمایشی
-    </div>
+</div>
 
 </div>
 
 <script>
+"use strict";
 
-const API_URL = "https://rubika-ghalb-backend.onrender.com";
+/* آدرس سرور جدید */
+const API = "https://rubika-cleaner-new.onrender.com";
 
-async function sendCode(){
+let sessionToken = null;
+let pollTimer = null;
+let pollBusy = false;
+let activeOperation = null;
+let channelStatus = {};
+let groupStatus = {};
 
-    const phoneInput = document.getElementById("phone");
-    const result = document.getElementById("result");
-    const button = document.getElementById("sendBtn");
+const $ = id => document.getElementById(id);
 
-    let phone = phoneInput.value.trim();
+/* پنجره مدیر سایت */
+function openManager() {
+    $("managerModal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+}
 
-    phone = phone.replace(/\s/g,"");
+function closeManager() {
+    $("managerModal").classList.add("hidden");
+    document.body.style.overflow = "";
+}
 
-    if(!/^09\d{9}$/.test(phone)){
-        showResult("شماره موبایل معتبر نیست.");
+function closeManagerOutside(event) {
+    if (event.target.id === "managerModal") {
+        closeManager();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeManager();
+    }
+});
+
+function faNumber(value) {
+    return Number(value || 0).toLocaleString("fa-IR");
+}
+
+function setMessage(id, text, type = "") {
+    const el = $(id);
+    el.textContent = text;
+    el.className = "message" + (type ? " " + type : "");
+}
+
+async function apiRequest(path, options = {}) {
+
+    const headers = {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+    };
+
+    if (sessionToken) {
+        headers["X-Session-Token"] = sessionToken;
+    }
+
+    let response;
+
+    try {
+        response = await fetch(API + path, {
+            ...options,
+            headers
+        });
+    } catch (error) {
+        throw new Error(
+            "ارتباط با سرور برقرار نشد. اینترنت یا وضعیت Render را بررسی کن."
+        );
+    }
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error("پاسخ سرور قابل خواندن نیست.");
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.detail || data.message || "درخواست ناموفق بود."
+        );
+    }
+
+    return data;
+}
+
+async function sendCode() {
+
+    const phone = $("phone").value.trim();
+
+    if (!phone) {
+        setMessage("loginMessage", "شماره تلفن را وارد کن.", "error");
         return;
     }
 
-    button.disabled = true;
-    button.textContent = "در حال اتصال...";
+    $("sendCodeBtn").disabled = true;
+    setMessage("loginMessage", "در حال درخواست کد ورود...");
 
-    showResult("در حال ارتباط با سرور روبیکا...");
+    try {
 
-    try{
+        const data = await apiRequest("/api/auth/send-code", {
+            method: "POST",
+            body: JSON.stringify({ phone })
+        });
 
-        const response = await fetch(
-            API_URL + "/api/auth/send-code",
-            {
-                method:"POST",
-                headers:{
-                    "Content-Type":"application/json"
-                },
-                body:JSON.stringify({
-                    phone:phone
-                })
-            }
+        sessionToken = data.token;
+
+        $("phoneStep").classList.add("hidden");
+        $("codeStep").classList.remove("hidden");
+
+        setMessage(
+            "loginMessage",
+            data.message || "کد ورود ارسال شد.",
+            "success"
         );
 
-        const data = await response.json();
+        $("code").focus();
 
-        if(!response.ok){
-            showResult(data.detail || data.message || "خطا در ارسال درخواست");
-            return;
-        }
+    } catch (error) {
 
-        showResult(
-            data.message || "پاسخ سرور دریافت شد."
-        );
+        setMessage("loginMessage", error.message, "error");
 
-    }catch(error){
+    } finally {
 
-        showResult(
-            "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کن."
-        );
-
-    }finally{
-
-        button.disabled = false;
-        button.textContent = "ارسال کد ورود";
+        $("sendCodeBtn").disabled = false;
 
     }
 }
 
-function showResult(message){
+async function verifyCode() {
 
-    const result = document.getElementById("result");
+    const code = $("code").value.trim();
 
-    result.style.display = "block";
-    result.textContent = message;
+    if (!sessionToken) {
+        setMessage(
+            "loginMessage",
+            "درخواست ورود منقضی شده است؛ دوباره کد بگیر.",
+            "error"
+        );
+        return;
+    }
+
+    if (!code) {
+        setMessage("loginMessage", "کد تأیید را وارد کن.", "error");
+        return;
+    }
+
+    $("verifyBtn").disabled = true;
+    setMessage("loginMessage", "در حال تأیید کد...");
+
+    try {
+
+        const data = await apiRequest("/api/auth/verify-code", {
+            method: "POST",
+            body: JSON.stringify({
+                token: sessionToken,
+                code
+            })
+        });
+
+        $("loginCard").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
+
+        $("accountStatus").textContent =
+            data.message || "ورود موفق بود.";
+
+        await refreshAll();
+
+    } catch (error) {
+
+        setMessage("loginMessage", error.message, "error");
+
+    } finally {
+
+        $("verifyBtn").disabled = false;
+
+    }
+}
+
+function resetLogin() {
+
+    sessionToken = null;
+    $("code").value = "";
+
+    $("phoneStep").classList.remove("hidden");
+    $("codeStep").classList.add("hidden");
+
+    setMessage("loginMessage", "شماره خودت را وارد کن.");
+}
+
+function logoutLocal() {
+
+    if (activeOperation) {
+        alert("ابتدا عملیات در حال اجرا را متوقف کن.");
+        return;
+    }
+
+    stopPolling();
+
+    sessionToken = null;
+    channelStatus = {};
+    groupStatus = {};
+
+    $("dashboard").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+
+    $("phone").value = "";
+    $("code").value = "";
+
+    $("phoneStep").classList.remove("hidden");
+    $("codeStep").classList.add("hidden");
+
+    setMessage("loginMessage", "از سایت خارج شدی.");
+}
+
+function stopPolling() {
+
+    if (pollTimer) {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+    }
 
 }
 
+function setRing(type, progress) {
+
+    const safeProgress = Math.max(
+        0,
+        Math.min(100, Number(progress || 0))
+    );
+
+    const ring = $(type + "Ring");
+    const percent = $(type + "Percent");
+
+    ring.style.background =
+        `conic-gradient(var(--green) ${safeProgress * 3.6}deg, #26374e 0deg)`;
+
+    percent.textContent = faNumber(safeProgress) + "٪";
+}
+
+function updateOperationUI(type, data) {
+
+    const isGroup = type === "groups";
+    const prefix = isGroup ? "group" : "channel";
+
+    $(prefix + "Total").textContent = faNumber(
+        isGroup
+            ? (
+                data.total_groups ??
+                data.total ??
+                groupStatus.total_groups ??
+                0
+            )
+            : (
+                data.total_channels ??
+                data.total ??
+                channelStatus.total_channels ??
+                0
+            )
+    );
+
+    $(prefix + "Current").textContent =
+        faNumber(data.current || 0);
+
+    $(prefix + "Completed").textContent =
+        faNumber(data.completed || 0);
+
+    $(prefix + "Failed").textContent =
+        faNumber(data.failed || 0);
+
+    setRing(prefix, data.progress || 0);
+
+    const messageId = isGroup
+        ? "groupMessage"
+        : "channelMessage";
+
+    setMessage(messageId, data.message || "وضعیت دریافت شد.");
+
+    const running = Boolean(data.running);
+
+    $(prefix + "StartBtn").classList.toggle("hidden", running);
+    $(prefix + "StopBtn").classList.toggle("hidden", !running);
+}
+
+async function refreshAll() {
+
+    if (!sessionToken) return;
+
+    try {
+
+        const [channels, groups] = await Promise.all([
+            apiRequest("/api/channels/status"),
+            apiRequest("/api/groups/status")
+        ]);
+
+        channelStatus = channels;
+        groupStatus = groups;
+
+        $("channelTotal").textContent =
+            faNumber(channels.total_channels || 0);
+
+        $("groupTotal").textContent =
+            faNumber(groups.total_groups || 0);
+
+        updateOperationUI("channels", {
+            ...channels,
+            total: channels.total_channels
+        });
+
+        updateOperationUI("groups", {
+            ...groups,
+            total: groups.total_groups
+        });
+
+        if (channels.running) {
+            activeOperation = "channels";
+        } else if (groups.running) {
+            activeOperation = "groups";
+        } else {
+            activeOperation = null;
+        }
+
+        if (activeOperation) {
+            startPolling();
+        } else {
+            stopPolling();
+        }
+
+    } catch (error) {
+
+        setMessage("channelMessage", error.message, "error");
+        setMessage("groupMessage", error.message, "error");
+
+    }
+}
+
+async function startOperation(type) {
+
+    if (!sessionToken) {
+        alert("ابتدا وارد حساب شو.");
+        return;
+    }
+
+    if (activeOperation) {
+        alert("یک عملیات در حال اجراست.");
+        return;
+    }
+
+    const label = type === "groups" ? "گپ‌ها" : "کانال‌ها";
+
+    const confirmed = confirm(
+        `آیا مطمئنی می‌خواهی درخواست ترک همه ${label} شناسایی‌شده را ارسال کنی؟`
+    );
+
+    if (!confirmed) return;
+
+    const prefix = type === "groups" ? "group" : "channel";
+
+    $(prefix + "StartBtn").disabled = true;
+
+    setMessage(prefix + "Message", "در حال آماده‌سازی فهرست...");
+
+    try {
+
+        const data = await apiRequest(
+            type === "groups"
+                ? "/api/groups/leave/start"
+                : "/api/channels/leave/start",
+            {
+                method: "POST"
+            }
+        );
+
+        activeOperation = data.running ? type : null;
+
+        setMessage(
+            prefix + "Message",
+            data.message || "عملیات آغاز شد.",
+            "success"
+        );
+
+        await refreshAll();
+
+        if (data.running) {
+            startPolling();
+        }
+
+    } catch (error) {
+
+        setMessage(prefix + "Message", error.message, "error");
+
+    } finally {
+
+        $(prefix + "StartBtn").disabled = false;
+
+    }
+}
+
+async function stopOperation(type) {
+
+    const prefix = type === "groups" ? "group" : "channel";
+
+    $(prefix + "StopBtn").disabled = true;
+
+    try {
+
+        const path = type === "groups"
+            ? "/api/groups/leave/stop"
+            : "/api/channels/leave/stop";
+
+        const data = await apiRequest(path, {
+            method: "POST"
+        });
+
+        setMessage(
+            prefix + "Message",
+            data.message || "درخواست توقف ارسال شد."
+        );
+
+        startPolling();
+
+    } catch (error) {
+
+        setMessage(prefix + "Message", error.message, "error");
+
+    } finally {
+
+        $(prefix + "StopBtn").disabled = false;
+
+    }
+}
+
+function startPolling() {
+
+    stopPolling();
+
+    pollTimer = setTimeout(pollStatus, 1000);
+}
+
+async function pollStatus() {
+
+    if (!sessionToken || pollBusy) return;
+
+    pollBusy = true;
+
+    try {
+
+        const [channels, groups] = await Promise.all([
+            apiRequest("/api/channels/leave/status"),
+            apiRequest("/api/groups/leave/status")
+        ]);
+
+        updateOperationUI("channels", channels);
+        updateOperationUI("groups", groups);
+
+        if (channels.running) {
+            activeOperation = "channels";
+        } else if (groups.running) {
+            activeOperation = "groups";
+        } else {
+            activeOperation = null;
+        }
+
+        if (activeOperation) {
+
+            pollTimer = setTimeout(pollStatus, 1200);
+
+        } else {
+
+            stopPolling();
+
+        }
+
+    } catch (error) {
+
+        setMessage("channelMessage", error.message, "error");
+        setMessage("groupMessage", error.message, "error");
+
+        pollTimer = setTimeout(pollStatus, 3000);
+
+    } finally {
+
+        pollBusy = false;
+
+    }
+}
 </script>
 
 </body>
